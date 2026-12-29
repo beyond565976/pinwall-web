@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>针墙双城 · Pinwall</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#18384e;color:#fff4d7;font:14px system-ui,"PingFang SC",sans-serif;overflow:hidden;user-select:none;touch-action:none}
+#splash{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 60%,#33576a,#10243b);letter-spacing:.2em}
+#splash i{display:inline-block;width:19px;height:33px;margin:2px;border-radius:4px;background:#ffc66a;box-shadow:0 6px #a94739;animation:press 1.6s ease-in-out infinite alternate}
+#splash i:nth-child(2){animation-delay:-.65s}#splash i:nth-child(3){animation-delay:-1.3s}
+@keyframes press{to{transform:translateY(12px);background:#ffeac0}}
+h1{font:700 32px "Songti SC",serif;letter-spacing:.17em;margin:25px 0 10px}
+canvas{display:block;touch-action:none;outline:none}
+header,nav,footer{position:fixed;z-index:1}
+header{top:26px;left:32px;pointer-events:none;text-shadow:0 2px 9px #122c40}
+header h1{margin:4px 0;font-size:clamp(22px,2.4vw,36px)}
+header small{color:#ffdf99;letter-spacing:.42em;font:bold 11px Georgia}
+nav{right:25px;top:24px;display:flex;gap:9px}
+button,#hint{color:inherit;background:#142f45df;border:1px solid #ffe1ab55;box-shadow:0 4px 16px #001d331f;border-radius:24px}
+button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;min-width:42px;padding:0 15px;cursor:pointer;font:inherit;letter-spacing:.08em}
+button:hover{background:#265165}button:active{transform:scale(.96)}
+svg{width:19px;height:19px;stroke:#ffdb92;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#reset{padding:0}
+footer{bottom:max(21px,env(safe-area-inset-bottom));width:100%;text-align:center;pointer-events:none;letter-spacing:.08em;text-shadow:0 1px 5px #123}
+#hint{display:inline-block;padding:9px 19px;font-size:14px}#side{color:#ffda8c;margin-right:14px}
+footer small{display:block;font-size:12px;margin-top:8px}
+@media(max-width:620px),(max-height:550px){header{top:14px;left:15px}nav{right:12px;top:14px}#hint{font-size:12px;padding:8px 12px}footer{bottom:max(12px,env(safe-area-inset-bottom))}button{font-size:13px;padding:0 10px}header small{font-size:9px}}
+@media(max-height:550px){footer small{display:none}header h1{font-size:20px}}
+</style>
+  <script type="module" crossorigin src="/pinwall-web/assets/index-QQ2oCXs9.js"></script>
+</head>
+<body>
+<div id="splash" role="status"><div><i></i><i></i><i></i></div><h1>针墙双城</h1><span>正在点亮两岸的窗</span></div>
+<header><small>PINWALL</small><h1>针墙双城</h1></header>
+<nav><button id="turn"><svg viewBox="0 0 24 24"><path d="M4 8C7 4 18 4 21 10M4 8l1-5M4 8l5 1M20 16C17 20 6 20 3 14m17 2-1 5m1-5-5-1"/></svg>翻面</button>
+<button id="reset" aria-label="重置" title="重置"><svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></svg></button></nav>
+<footer><div id="hint"><b id="side">朝霞镇</b><span id="note">按一块木针，或划出一道斜槽</span></div><small>拖空处旋转　·　滚轮或双指缩放</small></footer>
+<!-- GAME-LOADING-BOOT:START -->
+<style data-game-loading>
+#splash{position:fixed;inset:0;z-index:2147483647;transition:opacity .32s ease}
+#splash[data-loading-state="done"]{opacity:0;pointer-events:none}
+#splash [data-loading-progress]{display:flex;align-items:center;gap:10px;width:min(240px,64vw);margin-top:12px}
+#splash [data-loading-progress][hidden]{display:none}
+#splash [data-loading-progress] progress{flex:1;height:6px;accent-color:currentColor}
+#splash [data-loading-percent]{font-style:normal;font-size:12px;letter-spacing:.04em;min-width:3em;text-align:right;font-variant-numeric:tabular-nums;opacity:.88}
+#splash [data-loading-retry]{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px}
+#splash [data-loading-retry][hidden]{display:none}
+#splash [data-loading-error]{margin:0;font-size:13px;opacity:.9;letter-spacing:.04em}
+#splash [data-loading-retry-btn]{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;padding:7px 18px;border-radius:999px;font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer}
+#splash [data-loading-retry-btn]:hover{opacity:.82}
+@media (prefers-reduced-motion:reduce){#splash{transition:none}}
+</style>
+<script data-game-loading>
+(function(){
+  var el=document.getElementById('splash');
+  if(!el||window.__GAME_LOADING__)return;
+  el.setAttribute('data-loading-state','loading');
+  var textEl=el.querySelector('[data-loading-text]')||el.querySelector('span');
+  if(textEl)textEl.setAttribute('data-loading-text','');
+  var progWrap=el.querySelector('[data-loading-progress]');
+  if(!progWrap){
+    progWrap=document.createElement('div');
+    progWrap.setAttribute('data-loading-progress','');
+    progWrap.hidden=true;
+    progWrap.innerHTML='<progress value="0" max="1" aria-label="加载进度"></progress><em data-loading-percent></em>';
+    el.appendChild(progWrap);
+  }
+  var bar=progWrap.querySelector('progress');
+  var pct=progWrap.querySelector('[data-loading-percent]');
+  var retryWrap=el.querySelector('[data-loading-retry]');
+  if(!retryWrap){
+    retryWrap=document.createElement('div');
+    retryWrap.setAttribute('data-loading-retry','');
+    retryWrap.hidden=true;
+    retryWrap.innerHTML='<p data-loading-error></p><button type="button" data-loading-retry-btn>重新加载</button>';
+    el.appendChild(retryWrap);
+  }
+  var errEl=retryWrap.querySelector('[data-loading-error]');
+  var retryBtn=retryWrap.querySelector('[data-loading-retry-btn]');
+  if(retryBtn){retryBtn.onclick=function(){location.reload();};}
+  var state='loading';
+  var STALL_MS=45000;
+  var slowMsg='加载耗时较长，可点击重试';
+  var slowTimer=0;
+  var lastRatio=-1;
+  var lastMsg=textEl?textEl.textContent:'';
+  function clearSlow(){
+    if(slowTimer){clearTimeout(slowTimer);slowTimer=0;}
+  }
+  function hideSlow(){
+    el.removeAttribute('data-loading-slow');
+    if(errEl&&errEl.textContent===slowMsg)errEl.textContent='';
+    if(state==='loading')retryWrap.hidden=true;
+  }
+  function armSlow(){
+    clearSlow();
+    if(state!=='loading')return;
+    slowTimer=setTimeout(function(){
+      if(state!=='loading')return;
+      el.setAttribute('data-loading-slow','true');
+      if(errEl&&!errEl.textContent)errEl.textContent=slowMsg;
+      retryWrap.hidden=false;
+    },STALL_MS);
+  }
+  function bumpSlow(){
+    hideSlow();
+    armSlow();
+  }
+  armSlow();
+  function cleanup(){
+    clearSlow();
+    window.removeEventListener('error',onErr,true);
+    window.removeEventListener('unhandledrejection',onRej);
+  }
+  function fail(msg){
+    if(state==='done')return;
+    state='error';
+    cleanup();
+    el.removeAttribute('data-loading-slow');
+    el.setAttribute('data-loading-state','error');
+    if(errEl)errEl.textContent=msg||'资源加载失败，请检查网络后重试';
+    retryWrap.hidden=false;
+  }
+  function onErr(e){
+    if(state!=='loading')return;
+    var t=e&&e.target;
+    if(t&&t!==window&&(t.tagName==='SCRIPT'||(t.tagName==='LINK'&&t.rel==='stylesheet'))){
+      fail('核心资源加载失败，请检查网络后重试');
+      return;
+    }
+    if(e&&e.error){fail('游戏启动异常，请点击重新加载');}
+  }
+  function onRej(){
+    if(state!=='loading')return;
+    fail('资源初始化失败，请点击重新加载');
+  }
+  window.addEventListener('error',onErr,true);
+  window.addEventListener('unhandledrejection',onRej);
+  window.__GAME_LOADING__={
+    getState:function(){return state;},
+    setMessage:function(msg){
+      if(state!=='loading'||!msg)return;
+      var s=String(msg);
+      if(textEl)textEl.textContent=s;
+      if(s!==lastMsg){lastMsg=s;bumpSlow();}
+    },
+    setProgress:function(loaded,total,msg){
+      if(state!=='loading')return;
+      var advanced=false;
+      if(msg){
+        var s=String(msg);
+        if(textEl)textEl.textContent=s;
+        if(s!==lastMsg){lastMsg=s;lastRatio=-1;advanced=true;}
+      }
+      if(typeof total==='number'&&total>0&&typeof loaded==='number'&&loaded>=0){
+        var r=Math.max(0,Math.min(1,loaded/total));
+        progWrap.hidden=false;
+        if(bar)bar.value=r;
+        if(pct)pct.textContent=Math.round(r*100)+'%';
+        if(r>lastRatio){lastRatio=r;advanced=true;}
+      }
+      if(advanced)bumpSlow();
+    },
+    fail:fail,
+    ready:function(){
+      if(state!=='loading')return;
+      state='done';
+      cleanup();
+      var remove=function(){if(el.parentNode)el.parentNode.removeChild(el);};
+      var hide=function(){
+        el.setAttribute('data-loading-state','done');
+        el.addEventListener('transitionend',remove,{once:true});
+        setTimeout(remove,500);
+      };
+      if(typeof requestAnimationFrame==='function')requestAnimationFrame(hide);
+      else hide();
+    }
+  };
+})();
+</script>
+<!-- GAME-LOADING-BOOT:END -->
+</body>
+</html>
